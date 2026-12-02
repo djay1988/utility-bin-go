@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=My Product
+Comment=A utility-bin-go application
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/utility-bin-go %u
+Terminal=false
+Type=Application
+Icon=utility-bin-go
+Categories=Utility;
+StartupWMClass=utility-bin-go
+
+ 

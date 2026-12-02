@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=utility-bin-go
+Exec=utility-bin-go
+Icon=utility-bin-go
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false
