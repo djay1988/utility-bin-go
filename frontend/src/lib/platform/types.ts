@@ -18,6 +18,7 @@ export interface ToolboxServices {
   convert(format: string, input: string): Promise<string>;
   uuid(): Promise<string>;
   randomString(): Promise<string>;
+  saveFile(path: string, contents: string): Promise<void>;
   encode(input: string): Promise<string>;
   decode(input: string): Promise<string>;
   formatJSON(input: string): Promise<string>;

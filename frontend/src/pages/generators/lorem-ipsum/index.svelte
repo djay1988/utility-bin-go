@@ -86,13 +86,12 @@
     <div class="controls-heading">
       <div>
         <p class="section-kicker">CONTENT SETTINGS</p>
-        <h3>Shape your placeholder text</h3>
       </div>
       <span class="local-badge">Generated locally</span>
     </div>
     <div class="control-row">
-      <label class="amount-field"
-        ><span>Amount</span><input
+      <label class="amount-field">
+        <span>Amount</span><input
           type="number"
           min="1"
           max="100"
@@ -101,34 +100,36 @@
             amount = boundedAmount;
             regenerate();
           }}
-        /></label
-      >
-      <label class="unit-field"
-        ><span>Unit</span><select bind:value={unit} onchange={regenerate}
-          ><option value="paragraphs">Paragraphs</option><option
-            value="sentences">Sentences</option
-          ><option value="words">Words</option></select
-        ></label
-      >
+        />
+      </label>
+      <label class="unit-field">
+        <span>Unit</span><select bind:value={unit} onchange={regenerate}>
+          <option value="paragraphs">Paragraphs</option><option
+            value="sentences"
+          >
+            Sentences
+          </option><option value="words">Words</option>
+        </select>
+      </label>
     </div>
     <div class="options-row">
-      <label class="check-option"
-        ><input
+      <label class="check-option">
+        <input
           type="checkbox"
           bind:checked={startWithLorem}
           onchange={regenerate}
-        /><span>Start with Lorem Ipsum</span></label
-      >
-      <label class="check-option"
-        ><input
+        /><span>Start with Lorem Ipsum</span>
+      </label>
+      <label class="check-option">
+        <input
           type="checkbox"
           bind:checked={asHtml}
           onchange={regenerate}
-        /><span>Format as HTML</span></label
-      >
-      <button class="btn btn-normal generate-button" onclick={regenerate}
-        ><RefreshCw size={12} />Generate</button
-      >
+        /><span>Format as HTML</span>
+      </label>
+      <button class="btn btn-normal generate-button" onclick={regenerate}>
+        <RefreshCw size={12} />Generate
+      </button>
     </div>
     <div class="divider"></div>
     <div class="result-heading">
@@ -138,9 +139,9 @@
       </div>
       <div class="result-actions">
         <span class="result-count">{boundedAmount} {unit}</span>
-        <button class="btn btn-small" disabled={!result} onclick={copy}
-          ><Copy size={12} />Copy</button
-        >
+        <button class="btn btn-small" disabled={!result} onclick={copy}>
+          <Copy size={12} />Copy
+        </button>
       </div>
     </div>
     <textarea aria-label="Generated Lorem Ipsum" readonly value={result}
@@ -279,13 +280,6 @@
       SFMono-Regular,
       Menlo,
       monospace;
-  }
-  .action-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 12px;
   }
   @media (max-width: 600px) {
     .lorem-card {

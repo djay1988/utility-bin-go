@@ -22,18 +22,26 @@
   type PageId = ToolId | "overview" | "settings";
   let {
     activeTool,
+    pageKey,
     onNavigate,
     pageTitle,
     breadcrumbParent,
     children,
   }: {
     activeTool: PageId;
+    pageKey: string;
     onNavigate: (id: PageId) => void;
     pageTitle: string;
     breadcrumbParent?: { label: string; id: ToolId };
     children: import("svelte").Snippet;
   } = $props();
   let collapsed = $state(false);
+  let contentScroll: HTMLDivElement;
+
+  $effect(() => {
+    pageKey;
+    if (contentScroll) contentScroll.scrollTop = 0;
+  });
   const groups = [
     {
       label: "Data & Text",
@@ -70,9 +78,10 @@
         onclick={() => onNavigate("overview")}
       >
         <span class="brand-icon"><Zap size={17} fill="currentColor" /></span>
-        {#if !collapsed}<span class="brand-name"
-            >DevToolbox<span class="brand-dot">.</span></span
-          >{/if}
+        {#if !collapsed}
+          <span class="brand-name">DevToolbox</span>
+          <span class="brand-dot">.</span>
+        {/if}
       </button>
       <button
         class="icon-button collapse-toggle"
@@ -85,13 +94,13 @@
       </button>
     </div>
     {#if !collapsed}
-      <button class="search-button"
-        ><Search size={15} /><span>Search tools...</span><kbd>⌘ K</kbd></button
-      >
+      <button class="search-button">
+        <Search size={15} /><span>Search tools...</span><kbd>⌘ K</kbd>
+      </button>
     {:else}
-      <button class="icon-button collapsed-search" aria-label="Search tools"
-        ><Search size={17} /></button
-      >
+      <button class="icon-button collapsed-search" aria-label="Search tools">
+        <Search size={17} />
+      </button>
     {/if}
     <nav aria-label="Tool navigation">
       {#each groups as group}
@@ -106,9 +115,9 @@
               aria-current={activeTool === item.id ? "page" : undefined}
               onclick={() => onNavigate(item.id)}
             >
-              <Icon size={17} strokeWidth={1.8} /><span class="nav-label"
-                >{item.label}</span
-              >
+              <Icon size={17} strokeWidth={1.8} /><span class="nav-label">
+                {item.label}
+              </span>
             </button>
           {/each}
         </div>
@@ -118,8 +127,9 @@
       <div class="plan-card">
         {#if !collapsed}<span class="plan-icon"><Sparkles size={15} /></span>
           <div class="plan-copy">
-            <strong>Built for makers</strong><span>Small tools. Big focus.</span
-            >
+            <strong>Built for makers</strong><span>
+              Small tools. Big focus.
+            </span>
           </div>
           <ChevronDown size={14} />{:else}<Sparkles size={17} />{/if}
       </div>
@@ -128,20 +138,31 @@
         class="nav-item settings-item"
         aria-current={activeTool === "settings" ? "page" : undefined}
         onclick={() => onNavigate("settings")}
-        ><Settings2 size={17} strokeWidth={1.8} /><span class="nav-label"
-          >Settings</span
-        ></button
       >
+        <Settings2 size={17} strokeWidth={1.8} /><span class="nav-label">
+          Settings
+        </span>
+      </button>
     </div>
   </aside>
 
   <main class="main-area">
     <header class="topbar">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <button class="crumb-link crumb-muted" onclick={() => onNavigate("overview")}>Workspace</button>
+        <button
+          class="crumb-link crumb-muted"
+          onclick={() => onNavigate("overview")}
+        >
+          Workspace
+        </button>
         {#if breadcrumbParent}
           <span class="crumb-slash">/</span>
-          <button class="crumb-link" onclick={() => onNavigate(breadcrumbParent.id)}>{breadcrumbParent.label}</button>
+          <button
+            class="crumb-link"
+            onclick={() => onNavigate(breadcrumbParent.id)}
+          >
+            {breadcrumbParent.label}
+          </button>
         {/if}
         <span class="crumb-slash">/</span>
         <span class="breadcrumb-current" aria-current="page">{pageTitle}</span>
@@ -149,18 +170,19 @@
       <div class="topbar-actions">
         <span class="runtime-status"><i></i>Desktop app</span><button
           class="help-button"
-          ><CircleQuestionMark size={16} /><span>Help</span></button
         >
+          <CircleQuestionMark size={16} /><span>Help</span>
+        </button>
         <div class="avatar"></div>
         <div class="avatar">D</div>
       </div>
     </header>
-    <div class="content-scroll">{@render children()}</div>
+    <div class="content-scroll" bind:this={contentScroll}>{@render children()}</div>
     <footer class="statusbar">
-      <span><i class="status-dot"></i>All systems ready</span><span
-        ><ArrowDownToLine size={13} />DevToolbox
-        <span class="version">v0.1.0</span></span
-      >
+      <span><i class="status-dot"></i>All systems ready</span><span>
+        <ArrowDownToLine size={13} />DevToolbox
+        <span class="version">v0.1.0</span>
+      </span>
     </footer>
   </main>
 </div>
@@ -411,8 +433,12 @@
     font: inherit;
     cursor: pointer;
   }
-  .crumb-link:hover { color: var(--primary); }
-  .breadcrumb-current { color: var(--foreground); }
+  .crumb-link:hover {
+    color: var(--primary);
+  }
+  .breadcrumb-current {
+    color: var(--foreground);
+  }
   .crumb-muted,
   .crumb-slash {
     color: var(--muted-foreground);
@@ -500,9 +526,7 @@
     .search-button,
     .group-label,
     .nav-label,
-    .plan-copy,
-    .plan-card > svg,
-    .plan-card .plan-copy + svg {
+    .plan-copy {
       display: none;
     }
     .collapsed-search {
@@ -511,9 +535,6 @@
     .nav-item {
       justify-content: center;
       padding: 0;
-    }
-    .nav-item svg {
-      flex: 0 0 auto;
     }
     .plan-card {
       justify-content: center;

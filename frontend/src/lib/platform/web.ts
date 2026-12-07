@@ -6,6 +6,7 @@ export const webPlatform: PlatformAdapter = {
     convert: async () => "Conversion preview placeholder",
     uuid: async () => "00000000-0000-4000-8000-000000000000",
     randomString: async () => "sample-random-string",
+    saveFile: async () => { throw new Error("Native file saving is unavailable in web mode."); },
     encode: async () => "encoded-output-placeholder",
     decode: async () => "decoded-output-placeholder",
     formatJSON: async () => "{\n  \"message\": \"JSON preview placeholder\"\n}",

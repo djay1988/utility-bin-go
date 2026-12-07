@@ -68,8 +68,11 @@
             aria-pressed={preferences.appearance === option.id}
             onclick={() => onChange("appearance", option.id)}
           >
-            <span class="appearance-option-icon"><Icon size={16} /></span
-            ><strong>{option.label}</strong><span>{option.description}</span>
+            <span class="appearance-option-icon">
+              <Icon size={16} />
+            </span><strong>{option.label}</strong><span>
+              {option.description}
+            </span>
             {#if preferences.appearance === option.id}<Check
                 class="selected-check"
                 size={14}
@@ -101,8 +104,10 @@
           >
             <span
               class="radius-sample"
-              style={`--sample-radius: ${preset.value}`}><span></span></span
+              style={`--sample-radius: ${preset.value}`}
             >
+              <span></span>
+            </span>
             <strong>{preset.label}</strong><small>{preset.note}</small>
           </button>
         {/each}
@@ -171,9 +176,9 @@
 
   <div class="settings-footer">
     <span>Preferences are stored locally on this device.</span>
-    <button class="reset-button" onclick={onReset}
-      ><RotateCcw size={14} />Reset to defaults</button
-    >
+    <button class="reset-button" onclick={onReset}>
+      <RotateCcw size={14} />Reset to defaults
+    </button>
   </div>
 </ToolPage>
 
@@ -261,12 +266,12 @@
     color: var(--muted-foreground);
     font-size: 9px;
   }
-  .selected-check {
+  /* .selected-check {
     position: absolute;
     top: 10px;
     right: 9px;
     color: var(--primary);
-  }
+  } */
   .radius-options {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));

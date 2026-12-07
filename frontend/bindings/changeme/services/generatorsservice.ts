@@ -13,6 +13,13 @@ export function RandomString(): $CancellablePromise<string> {
 }
 
 /**
+ * SaveFile writes encoded file contents to a path selected by the user.
+ */
+export function SaveFile(path: string, contents: string): $CancellablePromise<void> {
+    return $Call.ByID(2169368856, path, contents);
+}
+
+/**
  * TODO: implement UUID generation.
  */
 export function UUID(): $CancellablePromise<string> {

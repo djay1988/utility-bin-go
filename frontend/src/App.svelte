@@ -13,6 +13,13 @@
   import UUIDGeneratorPage from "./pages/generators/uuid/index.svelte";
   import PasswordGeneratorPage from "./pages/generators/password/index.svelte";
   import LoremIpsumGeneratorPage from "./pages/generators/lorem-ipsum/index.svelte";
+  import QRCodeGeneratorPage from "./pages/generators/qr-code/index.svelte";
+  import TimestampGeneratorPage from "./pages/generators/timestamp/index.svelte";
+  import RandomDataGeneratorPage from "./pages/generators/random-data/index.svelte";
+  import ColorPaletteGeneratorPage from "./pages/generators/color-palette/index.svelte";
+  import SlugGeneratorPage from "./pages/generators/slug/index.svelte";
+  import PlaceholderImageGeneratorPage from "./pages/generators/placeholder-image/index.svelte";
+  import CSSGradientGeneratorPage from "./pages/generators/css-gradient/index.svelte";
   import type { ToolId } from "$lib/platform";
   import {
     applyPreferences,
@@ -26,17 +33,24 @@
     | ToolId
     | "overview"
     | "settings"
-    | "csv-to-json"
-    | "tsv-to-json"
-    | "json-to-csv"
-    | "json-to-xml"
-    | "yaml-to-json"
-    | "json-to-yaml"
-    | "json-to-toml"
-    | "xml-to-json"
-    | "uuid-generator"
-    | "password-generator"
-    | "lorem-ipsum-generator";
+    | "converters/csv-to-json"
+    | "converters/tsv-to-json"
+    | "converters/json-to-csv"
+    | "converters/json-to-xml"
+    | "converters/yaml-to-json"
+    | "converters/json-to-yaml"
+    | "converters/json-to-toml"
+    | "converters/xml-to-json"
+    | "generators/uuid-generator"
+    | "generators/password-generator"
+    | "generators/lorem-ipsum-generator"
+    | "generators/qr-code"
+    | "generators/timestamp"
+    | "generators/random-data"
+    | "generators/color-palette"
+    | "generators/slug"
+    | "generators/placeholder-image"
+    | "generators/css-gradient";
   type SidebarPage = ToolId | "overview" | "settings";
   type Route = {
     component: Component<any>;
@@ -87,26 +101,26 @@
       sidebar: "converters",
       props: () => ({ onNavigate: navigate }),
     },
-    "csv-to-json": {
+    "converters/csv-to-json": {
       component: CsvToJsonPage,
       title: "CSV to JSON",
       sidebar: "converters",
       props: () => ({ onNavigate: navigate }),
     },
-    "tsv-to-json": {
+    "converters/tsv-to-json": {
       component: TsvToJsonPage,
       title: "TSV to JSON",
       sidebar: "converters",
       props: () => ({ onNavigate: navigate }),
     },
-    "json-to-csv": {
+    "converters/json-to-csv": {
       component: JsonToCsvPage,
       title: "JSON to CSV / TSV",
       sidebar: "converters",
       props: () => ({ onNavigate: navigate }),
     },
-    // "json-to-xml": { component: JsonToXmlPage, title: "JSON to XML", sidebar: "converters", props: () => ({ onNavigate: navigate }) },
-    "json-to-xml": {
+    // "converters/json-to-xml": { component: JsonToXmlPage, title: "JSON to XML", sidebar: "converters", props: () => ({ onNavigate: navigate }) },
+    "converters/json-to-xml": {
       component: TextFormatConverterPage,
       title: "JSON to XML",
       sidebar: "converters",
@@ -117,7 +131,7 @@
         onNavigate: navigate,
       }),
     },
-    "yaml-to-json": {
+    "converters/yaml-to-json": {
       component: TextFormatConverterPage,
       title: "YAML to JSON",
       sidebar: "converters",
@@ -128,7 +142,7 @@
         onNavigate: navigate,
       }),
     },
-    "json-to-yaml": {
+    "converters/json-to-yaml": {
       component: TextFormatConverterPage,
       title: "JSON to YAML",
       sidebar: "converters",
@@ -139,7 +153,7 @@
         onNavigate: navigate,
       }),
     },
-    "json-to-toml": {
+    "converters/json-to-toml": {
       component: TextFormatConverterPage,
       title: "JSON to TOML",
       sidebar: "converters",
@@ -150,7 +164,7 @@
         onNavigate: navigate,
       }),
     },
-    "xml-to-json": {
+    "converters/xml-to-json": {
       component: TextFormatConverterPage,
       title: "XML to JSON",
       sidebar: "converters",
@@ -167,21 +181,63 @@
       sidebar: "generators",
       props: () => ({ onNavigate: navigate }),
     },
-    "uuid-generator": {
+    "generators/uuid-generator": {
       component: UUIDGeneratorPage,
       title: "UUID Generator",
       sidebar: "generators",
       props: () => ({ onBack: () => navigate("generators") }),
     },
-    "password-generator": {
+    "generators/password-generator": {
       component: PasswordGeneratorPage,
-      title: "Password Generator",
+      title: "Random String Generator",
       sidebar: "generators",
       props: () => ({ onBack: () => navigate("generators") }),
     },
-    "lorem-ipsum-generator": {
+    "generators/lorem-ipsum-generator": {
       component: LoremIpsumGeneratorPage,
       title: "Lorem Ipsum Generator",
+      sidebar: "generators",
+      props: () => ({ onBack: () => navigate("generators") }),
+    },
+    "generators/qr-code": {
+      component: QRCodeGeneratorPage,
+      title: "QR Code Generator",
+      sidebar: "generators",
+      props: () => ({ onBack: () => navigate("generators") }),
+    },
+    "generators/timestamp": {
+      component: TimestampGeneratorPage,
+      title: "Timestamp Generator",
+      sidebar: "generators",
+      props: () => ({ onBack: () => navigate("generators") }),
+    },
+    "generators/random-data": {
+      component: RandomDataGeneratorPage,
+      title: "Random Data Generator",
+      sidebar: "generators",
+      props: () => ({ onBack: () => navigate("generators") }),
+    },
+    "generators/color-palette": {
+      component: ColorPaletteGeneratorPage,
+      title: "Color Palette Generator",
+      sidebar: "generators",
+      props: () => ({ onBack: () => navigate("generators") }),
+    },
+    "generators/slug": {
+      component: SlugGeneratorPage,
+      title: "Slug Generator",
+      sidebar: "generators",
+      props: () => ({ onBack: () => navigate("generators") }),
+    },
+    "generators/placeholder-image": {
+      component: PlaceholderImageGeneratorPage,
+      title: "Placeholder Image Generator",
+      sidebar: "generators",
+      props: () => ({ onBack: () => navigate("generators") }),
+    },
+    "generators/css-gradient": {
+      component: CSSGradientGeneratorPage,
+      title: "CSS Gradient Generator",
       sidebar: "generators",
       props: () => ({ onBack: () => navigate("generators") }),
     },
@@ -265,6 +321,7 @@
 
 <AppShell
   activeTool={currentRoute.sidebar}
+  pageKey={activePage}
   onNavigate={navigate}
   pageTitle={currentRoute.title}
   breadcrumbParent={activePage !== "converters" &&
@@ -272,7 +329,7 @@
     ? { label: "Converters", id: "converters" }
     : activePage !== "generators" && currentRoute.sidebar === "generators"
       ? { label: "Generators", id: "generators" }
-    : undefined}
+      : undefined}
 >
   {@const Page = currentRoute.component}
   <Page {...currentRoute.props()} />

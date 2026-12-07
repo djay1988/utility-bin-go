@@ -1,33 +1,84 @@
 <script lang="ts">
-  import { FileText, KeyRound, Sparkles } from "@lucide/svelte";
+  import { Clock3, Dices, FileText, Image, KeyRound, Link2, Palette, Paintbrush, QrCode, Sparkles } from "@lucide/svelte";
   import ToolPage from "$lib/components/layout/ToolPage.svelte";
   let {
     onNavigate,
   }: {
     onNavigate: (
-      id: "uuid-generator" | "password-generator" | "lorem-ipsum-generator",
+      id:
+        | "generators/uuid-generator"
+        | "generators/password-generator"
+        | "generators/lorem-ipsum-generator"
+        | "generators/qr-code"
+        | "generators/timestamp"
+        | "generators/random-data"
+        | "generators/color-palette"
+        | "generators/slug"
+        | "generators/placeholder-image"
+        | "generators/css-gradient",
     ) => void;
   } = $props();
   const generators = [
     {
-      id: "uuid-generator",
+      id: "generators/uuid-generator",
       title: "UUID Generator",
       description: "Create random or time ordered UUIDs in v4 or v7 format.",
       icon: Sparkles,
     },
     {
-      id: "password-generator",
-      title: "Password Generator",
-      description:
-        "Create strong passwords with length and character controls.",
+      id: "generators/password-generator",
+      title: "Random String Generator",
+      description: "Create random strings with length and character controls.",
       icon: KeyRound,
     },
     {
-      id: "lorem-ipsum-generator",
+      id: "generators/lorem-ipsum-generator",
       title: "Lorem Ipsum",
       description:
         "Generate placeholder words, sentences, or paragraphs for layouts.",
       icon: FileText,
+    },
+    {
+      id: "generators/qr-code",
+      title: "QR Code Generator",
+      description: "Make a downloadable QR code from text, a URL, or contact details.",
+      icon: QrCode,
+    },
+    {
+      id: "generators/timestamp",
+      title: "Timestamp Generator",
+      description: "Create Unix timestamps and convert dates in seconds or milliseconds.",
+      icon: Clock3,
+    },
+    {
+      id: "generators/random-data",
+      title: "Random Data Generator",
+      description: "Generate sample names, emails, and numbers for testing.",
+      icon: Dices,
+    },
+    {
+      id: "generators/color-palette",
+      title: "Color Palette Generator",
+      description: "Create a palette from a base color and copy HEX, RGB, or HSL values.",
+      icon: Palette,
+    },
+    {
+      id: "generators/slug",
+      title: "Slug Generator",
+      description: "Turn a title into a URL-friendly slug with a chosen separator.",
+      icon: Link2,
+    },
+    {
+      id: "generators/placeholder-image",
+      title: "Placeholder Image Generator",
+      description: "Create labeled images with custom dimensions and colors.",
+      icon: Image,
+    },
+    {
+      id: "generators/css-gradient",
+      title: "CSS Gradient Generator",
+      description: "Create linear and radial gradients and copy the CSS.",
+      icon: Paintbrush,
     },
   ] as const;
 </script>

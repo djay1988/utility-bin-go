@@ -80,28 +80,18 @@
 </script>
 
 <ToolPage
-  title={active === "uuid" ? "UUID Generator" : "Password Generator"}
+  title={active === "uuid" ? "UUID Generator" : "Random String Generator"}
   category="Generators"
   backLabel="Generators"
   {onBack}
   description={active === "uuid"
     ? "Create universally unique identifiers for apps, records, and test data."
-    : "Generate strong passwords that meet your character requirements."}
+    : "Generate random strings that meet your character requirements."}
 >
   <div class="generator-layout">
     <section class="generator-workspace" aria-label="Generator settings">
       <div class="workspace-heading">
-        <div>
-          <p class="section-kicker">CONFIGURE</p>
-          <h3>
-            {active === "uuid" ? "UUID generator" : "Password generator"}
-          </h3>
-          <p>
-            {active === "uuid"
-              ? "Create universally unique identifiers for apps, records, and test data."
-              : "Generate strong passwords that meet your character requirements."}
-          </p>
-        </div>
+        <p class="section-kicker">CONFIGURE</p>
         <span class="local-badge"><span></span>Local generation</span>
       </div>
       <div class="settings-grid">
@@ -181,13 +171,17 @@
         {/if}
       </div>
       <div class="generate-row">
-        <span class="privacy-note"
-          ><Check size={14} />Values stay on this device</span
-        ><button class="generate-button" disabled={busy} onclick={generate}
-          ><RefreshCw size={15} class={busy ? "spin" : ""} />{output.length
-            ? "Generate again"
-            : "Generate"}</button
+        <span class="privacy-note">
+          <Check size={14} />Values stay on this device
+        </span><button
+          class="generate-button"
+          disabled={busy}
+          onclick={generate}
         >
+          <RefreshCw size={15} class={busy ? "spin" : ""} />{output.length
+            ? "Generate again"
+            : "Generate"}
+        </button>
       </div>
     </section>
     <section class="result-panel" aria-label="Generated results">
@@ -195,37 +189,43 @@
         <div>
           <p class="section-kicker">OUTPUT</p>
           <h3>
-            Generated values {#if output.length}<span>{output.length}</span
-              >{/if}
+            Generated values {#if output.length}<span>
+                {output.length}
+              </span>{/if}
           </h3>
         </div>
         <button
           class="copy-all"
           disabled={!output.length}
-          onclick={() => copy()}><Copy size={14} />Copy all</button
+          onclick={() => copy()}
         >
+          <Copy size={14} />Copy all
+        </button>
       </div>
       {#if output.length}<div class="result-list">
           {#each output as value, index}<div class="result-item">
-              <span class="result-index"
-                >{String(index + 1).padStart(2, "0")}</span
-              ><code>{value}</code><button
+              <span class="result-index">
+                {String(index + 1).padStart(2, "0")}
+              </span><code>{value}</code><button
                 class="copy-one"
                 aria-label={`Copy value ${index + 1}`}
                 title="Copy value"
-                onclick={() => copy([value])}><Clipboard size={14} /></button
+                onclick={() => copy([value])}
               >
+                <Clipboard size={14} />
+              </button>
             </div>{/each}
         </div>
         <div class="result-foot">
-          <span>Generated {generatedAt}</span><span
-            >{output.length} {output.length === 1 ? "value" : "values"}</span
-          >
+          <span>Generated {generatedAt}</span><span>
+            {output.length}
+            {output.length === 1 ? "value" : "values"}
+          </span>
         </div>
       {:else}<div class="empty-results">
-          <span class="empty-symbol"><Sparkles size={18} /></span><strong
-            >Your results will appear here</strong
-          ><span>Adjust your settings, then generate a fresh set.</span>
+          <span class="empty-symbol"><Sparkles size={18} /></span><strong>
+            Your results will appear here
+          </strong><span>Adjust your settings, then generate a fresh set.</span>
         </div>{/if}
     </section>
   </div>
@@ -234,7 +234,7 @@
 <style>
   .generator-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     align-items: start;
   }
@@ -258,7 +258,7 @@
   .workspace-heading,
   .result-heading {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 14px;
   }
@@ -275,13 +275,6 @@
     font-size: 16px;
     font-weight: 650;
     letter-spacing: -0.025em;
-  }
-  .workspace-heading > div > p:last-child {
-    max-width: 460px;
-    margin: 7px 0 0;
-    color: var(--muted-foreground);
-    font-size: 11px;
-    line-height: 1.5;
   }
   .local-badge {
     display: flex;
@@ -335,9 +328,7 @@
     color: var(--muted-foreground);
     font-size: 9px;
   }
-  .privacy-note svg {
-    color: var(--primary);
-  }
+
   .generate-button,
   .copy-all {
     display: inline-flex;
@@ -367,7 +358,7 @@
     }
   }
   .result-panel {
-    grid-column: 2;
+    grid-column: 1;
     padding: 17px 20px 12px;
   }
   .result-heading {
@@ -405,7 +396,7 @@
     cursor: not-allowed;
   }
   .result-list {
-    max-height: 250px;
+    max-height: 389px;
     overflow: auto;
     border: 1px solid var(--border);
     border-radius: 7px;
@@ -483,14 +474,6 @@
     border: 1px solid var(--border);
     border-radius: 9px;
     color: var(--primary);
-  }
-  @media (max-width: 850px) {
-    .generator-layout {
-      grid-template-columns: 1fr;
-    }
-    .result-panel {
-      grid-column: 1;
-    }
   }
   @media (max-width: 560px) {
     .generator-workspace {

@@ -9,6 +9,7 @@ export const desktopPlatform: PlatformAdapter = {
     convert: (format, input) => BoundServices.ConvertersService.Convert(format, input),
     uuid: () => BoundServices.GeneratorsService.UUID(),
     randomString: () => BoundServices.GeneratorsService.RandomString(),
+    saveFile: (path, contents) => BoundServices.GeneratorsService.SaveFile(path, contents),
     encode: (input) => BoundServices.CryptoService.Encode(input),
     decode: (input) => BoundServices.CryptoService.Decode(input),
     formatJSON: (input) => BoundServices.JSONService.Format(input),
