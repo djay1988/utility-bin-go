@@ -20,8 +20,15 @@
   import SlugGeneratorPage from "./pages/generators/slug/index.svelte";
   import PlaceholderImageGeneratorPage from "./pages/generators/placeholder-image/index.svelte";
   import CSSGradientGeneratorPage from "./pages/generators/css-gradient/index.svelte";
-  import CryptoPage from "./pages/crypto/CryptoPage.svelte";
-  import CryptoToolPage from "./pages/crypto/CryptoToolPage.svelte";
+  import CryptoIndexPage from "./pages/crypto/index.svelte";
+  import Base64EncodePage from "./pages/crypto/base64-encode/index.svelte";
+  import Base64DecodePage from "./pages/crypto/base64-decode/index.svelte";
+  import HashPage from "./pages/crypto/hash/index.svelte";
+  import HMACPage from "./pages/crypto/hmac/index.svelte";
+  import URLEncodePage from "./pages/crypto/url-encode/index.svelte";
+  import HexPage from "./pages/crypto/hex/index.svelte";
+  import JWTPage from "./pages/crypto/jwt/index.svelte";
+  import AESGCMPage from "./pages/crypto/aes-gcm/index.svelte";
   import type { ToolId } from "$lib/platform";
   import {
     applyPreferences,
@@ -252,58 +259,58 @@
       props: () => ({ onBack: () => navigate("generators") }),
     },
     crypto: {
-      component: CryptoPage,
+      component: CryptoIndexPage,
       title: "Base64 & Crypto",
       sidebar: "crypto",
       props: () => ({ onNavigate: navigate }),
     },
     "crypto/base64-encode": {
-      component: CryptoToolPage,
+      component: Base64EncodePage,
       title: "Base64 Encode",
       sidebar: "crypto",
-      props: () => ({ toolId: "base64-encode", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "crypto/base64-decode": {
-      component: CryptoToolPage,
+      component: Base64DecodePage,
       title: "Base64 Decode",
       sidebar: "crypto",
-      props: () => ({ toolId: "base64-decode", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "crypto/hash": {
-      component: CryptoToolPage,
+      component: HashPage,
       title: "Hash Generator",
       sidebar: "crypto",
-      props: () => ({ toolId: "hash", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "crypto/hmac": {
-      component: CryptoToolPage,
+      component: HMACPage,
       title: "HMAC Generator",
       sidebar: "crypto",
-      props: () => ({ toolId: "hmac", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "crypto/url-encode": {
-      component: CryptoToolPage,
+      component: URLEncodePage,
       title: "URL Encode / Decode",
       sidebar: "crypto",
-      props: () => ({ toolId: "url-encode", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "crypto/hex": {
-      component: CryptoToolPage,
+      component: HexPage,
       title: "Hex Encode / Decode",
       sidebar: "crypto",
-      props: () => ({ toolId: "hex", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "crypto/jwt": {
-      component: CryptoToolPage,
+      component: JWTPage,
       title: "JWT Inspector",
       sidebar: "crypto",
-      props: () => ({ toolId: "jwt", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "crypto/aes-gcm": {
-      component: CryptoToolPage,
+      component: AESGCMPage,
       title: "AES-GCM Workspace",
       sidebar: "crypto",
-      props: () => ({ toolId: "aes-gcm", onBack: () => navigate("crypto") }),
+      props: () => ({ onBack: () => navigate("crypto") }),
     },
     "json-tools": {
       component: ToolPage,

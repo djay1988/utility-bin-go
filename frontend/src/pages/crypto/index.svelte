@@ -1,55 +1,15 @@
 <script lang="ts">
   import { Binary, Fingerprint, KeyRound, Link2 } from "@lucide/svelte";
   import ToolPage from "$lib/components/layout/ToolPage.svelte";
+  import { cryptoTools, type CryptoToolRouteId } from "$lib/tools/registry";
 
-  type CryptoToolId =
-    | "crypto/base64-encode"
-    | "crypto/base64-decode"
-    | "crypto/hash"
-    | "crypto/hmac"
-    | "crypto/url-encode"
-    | "crypto/hex"
-    | "crypto/jwt"
-    | "crypto/aes-gcm";
   const groups = [
-    {
-      title: "Base64",
-      description: "Encode and decode Base64 text.",
-      icon: Binary,
-      tools: [
-        { id: "crypto/base64-encode", title: "Base64 Encode", hint: "Text to Base64" },
-        { id: "crypto/base64-decode", title: "Base64 Decode", hint: "Base64 to text" },
-      ],
-    },
-    {
-      title: "Hashing",
-      description: "Create message digests and keyed hashes.",
-      icon: Fingerprint,
-      tools: [
-        { id: "crypto/hash", title: "Hash", hint: "SHA-256, SHA-512, and more" },
-        { id: "crypto/hmac", title: "HMAC", hint: "Keyed message digest" },
-      ],
-    },
-    {
-      title: "Encoding",
-      description: "Convert text between common formats.",
-      icon: Link2,
-      tools: [
-        { id: "crypto/url-encode", title: "URL Encode / Decode", hint: "Escape or unescape URL text" },
-        { id: "crypto/hex", title: "Hex Encode / Decode", hint: "Text and hexadecimal" },
-      ],
-    },
-    {
-      title: "Crypto",
-      description: "Inspect tokens and prepare encryption workflows.",
-      icon: KeyRound,
-      tools: [
-        { id: "crypto/jwt", title: "JWT Inspector", hint: "Inspect token claims" },
-        { id: "crypto/aes-gcm", title: "AES-GCM", hint: "Encryption workspace" },
-      ],
-    },
-  ] as const;
-  let { onNavigate }: { onNavigate: (id: CryptoToolId) => void } = $props();
+    { title: "Base64", description: "Encode and decode Base64 text.", icon: Binary },
+    { title: "Hashing", description: "Create message digests and keyed hashes.", icon: Fingerprint },
+    { title: "Encoding", description: "Convert text between common formats.", icon: Link2 },
+    { title: "Crypto", description: "Inspect tokens and prepare encryption workflows.", icon: KeyRound },
+  ];
+  let { onNavigate }: { onNavigate: (id: CryptoToolRouteId) => void } = $props();
 </script>
 
 <ToolPage title="Base64 & Crypto" category="Data & Text" description="Choose a focused tool. Each operation has its own workspace and controls.">
@@ -59,8 +19,8 @@
       <section class="category-card">
         <div class="category-heading"><span class="category-icon"><Icon size={16} /></span><div><h3>{group.title}</h3><p>{group.description}</p></div></div>
         <div class="tool-grid">
-          {#each group.tools as tool}
-            <button class="tool-tile" onclick={() => onNavigate(tool.id)}><strong>{tool.title}</strong><span>{tool.hint}</span></button>
+          {#each cryptoTools.filter((tool) => tool.category === group.title) as tool}
+            <button class="tool-tile" onclick={() => onNavigate(tool.id as CryptoToolRouteId)}><strong>{tool.title}</strong><span>{tool.hint}</span></button>
           {/each}
         </div>
       </section>

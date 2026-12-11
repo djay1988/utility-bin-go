@@ -3,21 +3,10 @@
   import ToolPage from "$lib/components/layout/ToolPage.svelte";
   import { notify } from "$lib/notifications.svelte";
   import { platform } from "$lib/platform";
+  import { cryptoTools } from "$lib/tools/registry";
 
-  type ToolId = "base64-encode" | "base64-decode" | "hash" | "hmac" | "url-encode" | "hex" | "jwt" | "aes-gcm";
-  const definitions: Record<ToolId, { title: string; category: string; description: string; operation: string; optionLabel?: string; options?: string[]; secretLabel?: string; inputHint?: string }> = {
-    "base64-encode": { title: "Base64 Encode", category: "Base64", description: "Encode plain text as Base64.", operation: "base64-encode", inputHint: "Text to encode" },
-    "base64-decode": { title: "Base64 Decode", category: "Base64", description: "Decode Base64 into readable text.", operation: "base64-decode", inputHint: "Base64 text to decode" },
-    hash: { title: "Hash Generator", category: "Hashing", description: "Generate a one-way digest from text.", operation: "hash", optionLabel: "Algorithm", options: ["SHA-256", "SHA-512", "SHA-1", "MD5"] },
-    hmac: { title: "HMAC Generator", category: "Hashing", description: "Create a keyed message authentication code.", operation: "hmac", optionLabel: "Algorithm", options: ["SHA-256", "SHA-512"], secretLabel: "Secret key" },
-    "url-encode": { title: "URL Encode / Decode", category: "Encoding", description: "Escape or unescape text for use in a URL.", operation: "url-encode", optionLabel: "Action", options: ["Encode", "Decode"] },
-    hex: { title: "Hex Encode / Decode", category: "Encoding", description: "Convert between text and hexadecimal values.", operation: "hex", optionLabel: "Action", options: ["Encode", "Decode"] },
-    jwt: { title: "JWT Inspector", category: "Crypto", description: "Inspect the header and payload of a JWT.", operation: "jwt-decode", inputHint: "Paste a JWT token" },
-    "aes-gcm": { title: "AES-GCM Workspace", category: "Crypto", description: "Configure an authenticated encryption operation.", operation: "aes-gcm", optionLabel: "Action", options: ["Encrypt", "Decrypt"], secretLabel: "Passphrase" },
-  };
-
-  let { toolId, onBack }: { toolId: ToolId; onBack: () => void } = $props();
-  const tool = $derived(definitions[toolId]);
+  let { operation, onBack }: { operation: string; onBack: () => void } = $props();
+  const tool = $derived(cryptoTools.find((item) => item.operation === operation) ?? cryptoTools[0]);
   let source = $state("");
   let secret = $state("");
   let option = $state("");
@@ -36,7 +25,7 @@
     if (!source.trim()) { output = ""; error = "Enter some input to get started."; return; }
     busy = true;
     error = "";
-    try { output = await platform.services.cryptoProcess(tool.operation, source, secret, option); }
+    try { output = await platform.services.cryptoProcess(tool.operation ?? operation, source, secret, option); }
     catch (caught) { error = caught instanceof Error ? caught.message : "This operation could not be completed."; }
     finally { busy = false; }
   }
