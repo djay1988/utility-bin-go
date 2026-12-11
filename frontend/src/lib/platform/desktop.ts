@@ -12,6 +12,7 @@ export const desktopPlatform: PlatformAdapter = {
     saveFile: (path, contents) => BoundServices.GeneratorsService.SaveFile(path, contents),
     encode: (input) => BoundServices.CryptoService.Encode(input),
     decode: (input) => BoundServices.CryptoService.Decode(input),
+    cryptoProcess: (operation, input, secret, option) => BoundServices.CryptoService.Process(operation, input, secret, option),
     formatJSON: (input) => BoundServices.JSONService.Format(input),
     runSpeedTest: () => BoundServices.SpeedTestService.Run(),
     sendHTTPRequest: (request) => BoundServices.HTTPClientService.Send(request),

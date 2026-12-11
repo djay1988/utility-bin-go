@@ -18,3 +18,12 @@ export function Decode(input: string): $CancellablePromise<string> {
 export function Encode(input: string): $CancellablePromise<string> {
     return $Call.ByID(3089915358, input);
 }
+
+/**
+ * TODO: implement the selected encoding, hashing, inspection, or crypto operation.
+ * operation selects the tool; secret is used by keyed operations; option carries
+ * the selected algorithm or format. Keep this method as the stable UI binding.
+ */
+export function Process(operation: string, input: string, secret: string, option: string): $CancellablePromise<string> {
+    return $Call.ByID(2639243953, operation, input, secret, option);
+}
